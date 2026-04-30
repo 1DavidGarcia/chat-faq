@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunker AI Assistant | Enterprise Edition</title>
+  <style>
+    :root {
+      --primary-blue: #00d2ff;
+      --deep-blue: #004e92;
+      --neon-glow: rgba(0, 210, 255, 0.6);
+      --glass-bg: rgba(10, 25, 47, 0.98);
+      --text-main: #e6f1ff;
+      --border-tech: #233554;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a192f;
+    }
+
+    /* BOTÓN FLOTANTE */
+    #chat-trigger {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, var(--deep-blue), var(--primary-blue));
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px var(--neon-glow);
+      z-index: 1000;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid var(--primary-blue);
+    }
+
+    #chat-trigger:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px var(--primary-blue);
+    }
+
+    /* VENTANA DEL CHAT - TAMAÑO AMPLIADO */
+    #chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      width: 450px; /* Tamaño aumentado de 380px a 450px */
+      height: 70vh; /* Altura dinámica basada en la pantalla */
+      max-height: 750px;
+      background: var(--glass-bg);
+      border: 1px solid var(--primary-blue);
+      border-radius: 20px;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.7);
+      z-index: 1000;
+      overflow: hidden;
+      animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* HEADER PROFESIONAL */
+    .chat-header {
+      background: linear-gradient(90deg, #001f3f, #004e92);
+      padding: 20px;
+      color: var(--primary-blue);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid var(--primary-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+    }
+
+    /* CUERPO DEL CHAT */
+    .chat-body {
+      padding: 25px;
+      overflow-y: auto;
+      flex: 1;
+      color: var(--text-main);
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-blue) transparent;
+    }
+
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-tech);
+      border-radius: 12px;
+      color: var(--primary-blue);
+      padding: 15px;
+      margin-bottom: 15px;
+      resize: none;
+      outline: none;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border 0.3s;
+    }
+
+    textarea:focus { border-color: var(--primary-blue); background: rgba(255,255,255,0.06); }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      border: 1px solid var(--primary-blue);
+      color: var(--primary-blue);
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: var(--primary-blue);
+      color: #0a192f;
+      box-shadow: 0 0 20px var(--primary-blue);
+    }
+
+    /* CONTENEDOR DE RESPUESTAS */
+    #respuesta-container {
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .stock-status {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: bold;
+      border: 1px solid;
+      letter-spacing: 1px;
+    }
+
+    .status-yes { border-color: #00ff88; color: #00ff88; background: rgba(0, 255, 136, 0.05); }
+    .status-no { border-color: #ff4d4d; color: #ff4d4d; background: rgba(255, 77, 77, 0.05); }
+
+    .ai-box {
+      border-left: 4px solid var(--primary-blue);
+      padding-left: 15px;
+      margin-bottom: 20px;
+      color: #ccd6f6;
+      line-height: 1.6;
+    }
+
+    .footer-info {
+      font-size: 0.85rem;
+      color: #8892b0;
+      border-top: 1px solid var(--border-tech);
+      padding-top: 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÓN FLOTANTE -->
+  <div id="chat-trigger" onclick="toggleChat()">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </div>
+
+  <!-- VENTANA CHAT AMPLIADA -->
+  <div id="chat-window">
+    <div class="chat-header">
+      <span>Bunker Master System</span>
+      <span onclick="toggleChat()" style="cursor:pointer; opacity: 0.7;">✕</span>
+    </div>
+    <div class="chat-body">
+      <p style="margin-top:0; font-size:0.9rem; color: #8892b0;">> ID: David Online | Soporte L2</p>
+      <textarea id="pregunta" placeholder="¿Consultar stock de merch o soporte técnico?" rows="3"></textarea>
+      <button onclick="consultar()">EJECUTAR PROTOCOLO</button>
+      
+      <div id="respuesta-container" style="display:none">
+        <div id="stockStatus" class="stock-status"></div>
+        <div id="aiResponse" class="ai-box"></div>
+        <div id="footerInfo" class="footer-info"></div>
+      </div>
+      <button id="resetBtn" onclick="resetear()" style="display:none; margin-top:15px; border-color:#8892b0; color:#8892b0">RESET TERMINAL</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      API_KEY: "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",
+      PASTEBIN_URL: "https://pastebin.com/raw/ACUW1NRq",
+      PROXY: "https://api.allorigins.win/get?url="
+    };
+
+    const DICCIONARIO = {
+      "monitor": ["monitor", "pantalla", "display", "tv", "pantallas"],
+      "teclado": ["teclado", "keyboard", "teclados"],
+      "mouse": ["mouse", "raton", "ratón", "mouses"],
+      "ram": ["ram", "memoria", "modulo", "ddr4", "memorias"],
+      "router": ["router", "wifi", "internet", "enrutador", "routers"],
+      "ssd": ["ssd", "disco", "almacenamiento", "solido", "sólido", "discos"],
+      "impresora": ["impresora", "printer", "impresoras"],
+      "audifono": ["audifono", "audífono", "headphones", "cascos", "audifonos", "auriculares"],
+      "camiseta": ["camiseta", "camisa", "playera", "polera", "tshirt", "camisetas", "camisas"],
+      "sudadera": ["sudadera", "hoodie", "sueter", "abrigo", "sudaderas"],
+      "gorra": ["gorra", "cachucha", "gorras"],
+      "pantalones": ["pantalon", "pantalones", "jeans", "pants", "cargo"]
+    };
+
+    function toggleChat() {
+      const win = document.getElementById("chat-window");
+      win.style.display = (win.style.display === "flex") ? "none" : "flex";
+    }
+
+    async function consultar() {
+      const pInput = document.getElementById("pregunta");
+      const pregunta = pInput.value.trim();
+      const resContainer = document.getElementById("respuesta-container");
+      const stockStatus = document.getElementById("stockStatus");
+      const aiResponse = document.getElementById("aiResponse");
+      const footerInfo = document.getElementById("footerInfo");
+      const resetBtn = document.getElementById("resetBtn");
+
+      if (!pregunta) return;
+
+      resContainer.style.display = "block";
+      aiResponse.innerHTML = "Estableciendo conexión... ⚡";
+      stockStatus.style.display = "none";
+
+      try {
+        const response = await fetch(CONFIG.PROXY + encodeURIComponent(CONFIG.PASTEBIN_URL));
+        const data = await response.json();
+        const dbContent = data.contents;
+
+        const pLower = pregunta.toLowerCase();
+        let itemEncontrado = "";
+        let stockCant = null;
+
+        for (const [keyReal, sinonimos] of Object.entries(DICCIONARIO)) {
+          if (sinonimos.some(s => pLower.includes(s))) {
+            itemEncontrado = keyReal;
+            const regex = new RegExp(`(\\d+)\\s+.*${keyReal}`, "i");
+            const match = dbContent.match(regex);
+            if (match) stockCant = match[1];
+            break;
+          }
+        }
+
+        stockStatus.style.display = "block";
+        if (stockCant !== null) {
+          stockStatus.className = "stock-status status-yes";
+          stockStatus.innerHTML = `SISTEMA: ${itemEncontrado.toUpperCase()} - ${stockCant} EN STOCK`;
+        } else {
+          stockStatus.className = "stock-status status-no";
+          stockStatus.innerHTML = `SISTEMA: STOCK NO LOCALIZADO`;
+        }
+
+        const promptIA = `Pregunta: "${pregunta}". Stock: ${stockCant ? stockCant : 'Agotado'}. Define técnicamente de forma breve como Ingeniero Nivel 2.`;
+
+        const aiRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${CONFIG.API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "llama-3.1-8b-instant",
+            messages: [{ role: "system", content: "Soporte Nivel 2 Bunker UFG." }, { role: "user", content: promptIA }]
+          })
+        });
+
+        const aiData = await aiRes.json();
+        aiResponse.innerHTML = aiData.choices[0].message.content.replace(/\n/g, "<br>");
+
+        const contactoRaw = dbContent.split("=== INFORMACIÓN DE CONTACTO ===")[1] || "Soporte: +503 7886-6436";
+        footerInfo.innerHTML = `<strong>BUNKER PROJECT | UFG</strong><br>${contactoRaw.trim().replace(/\n/g, "<br>")}`;
+        
+        resetBtn.style.display = "block";
+
+      } catch (error) {
+        aiResponse.innerHTML = "❌ Error de sincronización de datos.";
+      }
+    }
+
+    function resetear() {
+      document.getElementById("pregunta").value = "";
+      document.getElementById("respuesta-container").style.display = "none";
+      document.getElementById("resetBtn").style.display = "none";
+    }
+  </script>
+</body>
+</html>
+
+
