@@ -21,178 +21,169 @@
       background: #0a192f;
     }
 
-    /* BOTÓN FLOTANTE */
+    /* BOTÓN FLOTANTE RESPONSIVE */
     #chat-trigger {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
-      width: 65px;
-      height: 65px;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
       background: linear-gradient(135deg, var(--deep-blue), var(--primary-blue));
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 25px var(--neon-glow);
+      box-shadow: 0 0 20px var(--neon-glow);
       z-index: 1000;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.3s ease;
       border: 2px solid var(--primary-blue);
     }
 
-    #chat-trigger:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 35px var(--primary-blue);
-    }
-
-    /* VENTANA DEL CHAT - TAMAÑO AMPLIADO */
+    /* VENTANA CHAT RESPONSIVE */
     #chat-window {
       position: fixed;
-      bottom: 100px;
-      right: 25px;
-      width: 450px; /* Tamaño aumentado de 380px a 450px */
-      height: 70vh; /* Altura dinámica basada en la pantalla */
-      max-height: 750px;
+      bottom: 90px;
+      right: 20px;
+      width: 400px;
+      max-width: calc(100vw - 40px);
+      height: 70vh;
+      max-height: 650px;
       background: var(--glass-bg);
       border: 1px solid var(--primary-blue);
       border-radius: 20px;
       display: none;
       flex-direction: column;
-      box-shadow: 0 10px 50px rgba(0,0,0,0.7);
+      box-shadow: 0 10px 50px rgba(0,0,0,0.8);
       z-index: 1000;
       overflow: hidden;
-      animation: slideIn 0.4s ease-out;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @media (max-width: 480px) {
+      #chat-window {
+        bottom: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        max-width: 100vw;
+        max-height: 100vh;
+        border-radius: 0;
+      }
     }
 
     @keyframes slideIn {
-      from { opacity: 0; transform: translateY(30px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HEADER PROFESIONAL */
     .chat-header {
       background: linear-gradient(90deg, #001f3f, #004e92);
-      padding: 20px;
+      padding: 15px 20px;
       color: var(--primary-blue);
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       border-bottom: 1px solid var(--primary-blue);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.1rem;
     }
 
-    /* CUERPO DEL CHAT */
     .chat-body {
-      padding: 25px;
+      padding: 20px;
       overflow-y: auto;
       flex: 1;
-      color: var(--text-main);
       scrollbar-width: thin;
       scrollbar-color: var(--primary-blue) transparent;
     }
 
     textarea {
       width: 100%;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.05);
       border: 1px solid var(--border-tech);
-      border-radius: 12px;
-      color: var(--primary-blue);
-      padding: 15px;
-      margin-bottom: 15px;
+      border-radius: 10px;
+      color: #fff;
+      padding: 12px;
+      margin-bottom: 10px;
       resize: none;
       outline: none;
-      font-size: 1rem;
+      font-size: 14px;
       box-sizing: border-box;
-      transition: border 0.3s;
     }
-
-    textarea:focus { border-color: var(--primary-blue); background: rgba(255,255,255,0.06); }
 
     button {
       width: 100%;
-      padding: 15px;
+      padding: 12px;
       background: transparent;
       border: 1px solid var(--primary-blue);
       color: var(--primary-blue);
       font-weight: bold;
       cursor: pointer;
-      border-radius: 12px;
+      border-radius: 10px;
       transition: 0.3s;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
-    button:hover {
-      background: var(--primary-blue);
-      color: #0a192f;
-      box-shadow: 0 0 20px var(--primary-blue);
-    }
+    button:hover { background: var(--primary-blue); color: #0a192f; }
 
-    /* CONTENEDOR DE RESPUESTAS */
-    #respuesta-container {
-      margin-top: 20px;
-      font-size: 0.95rem;
-    }
+    #respuesta-container { margin-top: 15px; }
 
     .stock-status {
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 12px;
       text-align: center;
       font-weight: bold;
       border: 1px solid;
-      letter-spacing: 1px;
     }
 
-    .status-yes { border-color: #00ff88; color: #00ff88; background: rgba(0, 255, 136, 0.05); }
-    .status-no { border-color: #ff4d4d; color: #ff4d4d; background: rgba(255, 77, 77, 0.05); }
+    .status-yes { border-color: #00ff88; color: #00ff88; background: rgba(0, 255, 136, 0.1); }
+    .status-no { border-color: #ff4d4d; color: #ff4d4d; background: rgba(255, 77, 77, 0.1); }
+    .status-gen { border-color: var(--primary-blue); color: var(--primary-blue); background: rgba(0, 210, 255, 0.1); }
 
     .ai-box {
-      border-left: 4px solid var(--primary-blue);
-      padding-left: 15px;
-      margin-bottom: 20px;
+      border-left: 3px solid var(--primary-blue);
+      padding-left: 12px;
+      font-size: 14px;
       color: #ccd6f6;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     .footer-info {
-      font-size: 0.85rem;
+      font-size: 11px;
       color: #8892b0;
       border-top: 1px solid var(--border-tech);
-      padding-top: 15px;
-      margin-top: 10px;
+      padding-top: 10px;
+      margin-top: 15px;
     }
   </style>
 </head>
 <body>
 
-  <!-- BOTÓN FLOTANTE -->
   <div id="chat-trigger" onclick="toggleChat()">
-    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
     </svg>
   </div>
 
-  <!-- VENTANA CHAT AMPLIADA -->
   <div id="chat-window">
     <div class="chat-header">
-      <span>Bunker Master System</span>
-      <span onclick="toggleChat()" style="cursor:pointer; opacity: 0.7;">✕</span>
+      <span>Bunker Master AI</span>
+      <span onclick="toggleChat()" style="cursor:pointer">✕</span>
     </div>
     <div class="chat-body">
-      <p style="margin-top:0; font-size:0.9rem; color: #8892b0;">> ID: David Online | Soporte L2</p>
-      <textarea id="pregunta" placeholder="¿Consultar stock de merch o soporte técnico?" rows="3"></textarea>
-      <button onclick="consultar()">EJECUTAR PROTOCOLO</button>
+      <p style="font-size:11px; color: #8892b0; margin:0 0 10px 0;">> STATUS: David Online | L2 Access</p>
+      <textarea id="pregunta" placeholder="Ej: ¿Hay stock de SSD? o ¿Cómo va el Bunker-Project?" rows="3"></textarea>
+      <button onclick="consultar()">EJECUTAR</button>
       
       <div id="respuesta-container" style="display:none">
         <div id="stockStatus" class="stock-status"></div>
         <div id="aiResponse" class="ai-box"></div>
         <div id="footerInfo" class="footer-info"></div>
       </div>
-      <button id="resetBtn" onclick="resetear()" style="display:none; margin-top:15px; border-color:#8892b0; color:#8892b0">RESET TERMINAL</button>
+      <button id="resetBtn" onclick="resetear()" style="display:none; margin-top:10px; border-color:#444; color:#8892b0">LIMPIAR TERMINAL</button>
     </div>
   </div>
 
@@ -203,19 +194,26 @@
       PROXY: "https://api.allorigins.win/get?url="
     };
 
+    // DICCIONARIO AMPLIADO (Hardware + Ropa)
     const DICCIONARIO = {
+      // Hardware
       "monitor": ["monitor", "pantalla", "display", "tv", "pantallas"],
-      "teclado": ["teclado", "keyboard", "teclados"],
-      "mouse": ["mouse", "raton", "ratón", "mouses"],
-      "ram": ["ram", "memoria", "modulo", "ddr4", "memorias"],
-      "router": ["router", "wifi", "internet", "enrutador", "routers"],
-      "ssd": ["ssd", "disco", "almacenamiento", "solido", "sólido", "discos"],
-      "impresora": ["impresora", "printer", "impresoras"],
-      "audifono": ["audifono", "audífono", "headphones", "cascos", "audifonos", "auriculares"],
-      "camiseta": ["camiseta", "camisa", "playera", "polera", "tshirt", "camisetas", "camisas"],
-      "sudadera": ["sudadera", "hoodie", "sueter", "abrigo", "sudaderas"],
-      "gorra": ["gorra", "cachucha", "gorras"],
-      "pantalones": ["pantalon", "pantalones", "jeans", "pants", "cargo"]
+      "teclado": ["teclado", "keyboard", "teclados", "mecanico"],
+      "mouse": ["mouse", "raton", "ratón", "mouses", "gaming mouse"],
+      "ram": ["ram", "memoria", "modulo", "ddr4", "ddr5", "memorias"],
+      "router": ["router", "wifi", "internet", "enrutador", "routers", "access point"],
+      "ssd": ["ssd", "disco", "almacenamiento", "solido", "sólido", "m.2", "nvme"],
+      "impresora": ["impresora", "printer", "tinta", "toner"],
+      "audifono": ["audifono", "audífono", "headphones", "cascos", "auriculares", "headset"],
+      "gpu": ["gpu", "video", "tarjeta gráfica", "nvidia", "radeon", "rtx"],
+      "procesador": ["procesador", "cpu", "intel", "amd", "ryzen"],
+      // Ropa / Merch
+      "camiseta": ["camiseta", "camisa", "playera", "polera", "tshirt", "t-shirt", "camisetas"],
+      "sudadera": ["sudadera", "hoodie", "sueter", "abrigo", "hoodies", "suéter"],
+      "gorra": ["gorra", "cachucha", "hat", "gorras"],
+      "pantalones": ["pantalon", "pantalones", "jeans", "pants", "cargo", "denim"],
+      "taza": ["taza", "mug", "tazas", "vaso"],
+      "sticker": ["sticker", "calcomania", "pegatina", "stickers"]
     };
 
     function toggleChat() {
@@ -235,7 +233,7 @@
       if (!pregunta) return;
 
       resContainer.style.display = "block";
-      aiResponse.innerHTML = "Estableciendo conexión... ⚡";
+      aiResponse.innerHTML = "<span style='color:var(--primary-blue)'>Analizando protocolos...</span>";
       stockStatus.style.display = "none";
 
       try {
@@ -247,6 +245,7 @@
         let itemEncontrado = "";
         let stockCant = null;
 
+        // Buscar en diccionario
         for (const [keyReal, sinonimos] of Object.entries(DICCIONARIO)) {
           if (sinonimos.some(s => pLower.includes(s))) {
             itemEncontrado = keyReal;
@@ -257,36 +256,49 @@
           }
         }
 
-        stockStatus.style.display = "block";
-        if (stockCant !== null) {
-          stockStatus.className = "stock-status status-yes";
-          stockStatus.innerHTML = `SISTEMA: ${itemEncontrado.toUpperCase()} - ${stockCant} EN STOCK`;
-        } else {
-          stockStatus.className = "stock-status status-no";
-          stockStatus.innerHTML = `SISTEMA: STOCK NO LOCALIZADO`;
-        }
+        let promptSistema = "Eres David, Ingeniero de Soporte Nivel 2 en el Bunker UFG. ";
+        let userPrompt = "";
 
-        const promptIA = `Pregunta: "${pregunta}". Stock: ${stockCant ? stockCant : 'Agotado'}. Define técnicamente de forma breve como Ingeniero Nivel 2.`;
+        if (itemEncontrado) {
+          stockStatus.style.display = "block";
+          if (stockCant !== null) {
+            stockStatus.className = "stock-status status-yes";
+            stockStatus.innerHTML = `BUNKER STOCK: ${itemEncontrado.toUpperCase()} [${stockCant} UNIDADES]`;
+          } else {
+            stockStatus.className = "stock-status status-no";
+            stockStatus.innerHTML = `BUNKER STOCK: ${itemEncontrado.toUpperCase()} [NO LOCALIZADO/AGOTADO]`;
+          }
+          userPrompt = `El usuario pregunta: "${pregunta}". El stock de ${itemEncontrado} es ${stockCant || 0}. Da una respuesta técnica breve (máx 60 palabras) como Soporte L2.`;
+        } else {
+          // Respuesta IA General Limitada
+          stockStatus.style.display = "block";
+          stockStatus.className = "stock-status status-gen";
+          stockStatus.innerHTML = "PROTOCOLO: CONSULTA GENERAL";
+          userPrompt = `Pregunta general: "${pregunta}". Responde de forma muy breve (máximo 250 caracteres) como David de Soporte L2 Bunker.`;
+        }
 
         const aiRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: { "Authorization": `Bearer ${CONFIG.API_KEY}`, "Content-Type": "application/json" },
           body: JSON.stringify({
             model: "llama-3.1-8b-instant",
-            messages: [{ role: "system", content: "Soporte Nivel 2 Bunker UFG." }, { role: "user", content: promptIA }]
+            messages: [
+              { role: "system", content: promptSistema },
+              { role: "user", content: userPrompt }
+            ],
+            max_tokens: 150
           })
         });
 
         const aiData = await aiRes.json();
-        aiResponse.innerHTML = aiData.choices[0].message.content.replace(/\n/g, "<br>");
+        aiResponse.innerHTML = aiData.choices[0].message.content;
 
         const contactoRaw = dbContent.split("=== INFORMACIÓN DE CONTACTO ===")[1] || "Soporte: +503 7886-6436";
-        footerInfo.innerHTML = `<strong>BUNKER PROJECT | UFG</strong><br>${contactoRaw.trim().replace(/\n/g, "<br>")}`;
-        
+        footerInfo.innerHTML = `<strong>BUNKER PROJECT | MONITORING</strong><br>${contactoRaw.trim().replace(/\n/g, "<br>")}`;
         resetBtn.style.display = "block";
 
       } catch (error) {
-        aiResponse.innerHTML = "❌ Error de sincronización de datos.";
+        aiResponse.innerHTML = "❌ ERROR: Fallo en enlace de datos Bunker.";
       }
     }
 
